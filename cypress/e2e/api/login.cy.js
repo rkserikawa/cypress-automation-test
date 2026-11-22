@@ -1,11 +1,11 @@
-const loginFixture = require('../../fixtures/login-api.json');
+const loginFixture = require('../../fixtures/api/login-api.json');
 
 describe('Suite de Testes de API de Login /POST', () => {
-    it('QA-05 - Efetuar login e verificar token de autorização', () => {
+    it('QALogin-01 - Efetuar login e verificar token de autorização', () => {
         cy.apiLogin(loginFixture.login_valido);
     });
 
-    it('QA-06 - Efetuar login com email incorreto', () => {
+    it('QALogin-02 - Efetuar login com email incorreto', () => {
         cy.env(['apiUrl']).then(({ apiUrl }) => {
             cy.request({
                 method:'POST', 
@@ -19,7 +19,7 @@ describe('Suite de Testes de API de Login /POST', () => {
         });    
     });
 
-    it('QA-06 - Efetuar login com senha incorreta', () => {
+    it('QALogin-03 - Efetuar login com senha incorreta', () => {
         cy.env(['apiUrl']).then(({ apiUrl }) => {    
             cy.request({
                 method:'POST', 

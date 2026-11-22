@@ -1,3 +1,6 @@
 // cypress testing
 cypress/screenshotsFolder
 cypress/videosFolder
+cypress/reports
+mochawesome-report
+node_modules

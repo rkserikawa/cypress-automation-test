@@ -1,0 +1,41 @@
+{
+    "firstNameError": {
+        "message": "First Name must be between 1 and 32 characters!"
+    },
+
+    "lastNameError": {
+        "message": "Last Name must be between 1 and 32 characters!"
+    },
+
+    "emailError": {
+        "message": "Email Address does not appear to be valid!"
+    },
+
+    "address1Error": {
+        "message": "Address 1 must be between 3 and 128 characters!"
+    },
+
+    "cityError": {
+        "message": "City must be between 3 and 128 characters!"
+    },
+
+    "zipError": {
+        "message": "Zip/postal code must be between 3 and 10 characters!"
+    },
+
+    "loginNameError": {
+        "message": "Login name must be alphanumeric only and between 5 and 64 characters!"
+    },
+
+    "passwordError": {
+        "message": "Password must be between 4 and 20 characters!"
+    },
+
+    "passwordConfirmError": {
+        "message": "Password confirmation does not match password!"
+    },
+
+    "privacyPolicyError": {
+        "message": "Error: You must agree to the Privacy Policy!"
+    }
+}

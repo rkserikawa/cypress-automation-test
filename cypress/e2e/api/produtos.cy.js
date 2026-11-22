@@ -39,9 +39,9 @@ describe('Suite de Testes de Produtos GET - /products', () => {
 });  
 
 describe('Suite de Testes de Produtos - POST /products', () => {
-  const productFixture = require('../../fixtures/produto-api.json');
+  const productFixture = require('../../fixtures/api/produto-api.json');
 
-  //Está API possui um bug em que ele aceita valor número em campo string vice e versa
+  //Esta API possui um bug em que ele aceita valor número em campo string vice e versa
 
   it('QAProd05 - Verificar retorno ao adicionar produto na base de dados', () => {
     cy.env(['apiUrl']).then(({ apiUrl }) => {
@@ -123,7 +123,7 @@ describe('Suite de Testes de Produtos - POST /products', () => {
 });
 
 describe('Suite de Testes de Produtos - PUT /products', () => {
-  const productFixture = require('../../fixtures/produto-api.json');
+  const productFixture = require('../../fixtures/api/produto-api.json');
   
   it('QAProd10 - Alterar produto na base de dados alteração de todos os campos', () => {
     cy.env(['apiUrl']).then(({ apiUrl }) => {

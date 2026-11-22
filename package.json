@@ -9,15 +9,22 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "cypress-cucumber-preprocessor": {
-    "step_definitions": "cypress/support/steps"
+  "@badeball/cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": false,
+    "stepDefinitions": "cypress/support/step_definitions/*.{js,ts}"
   },
   "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^28.0.1",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.8",
+    "@faker-js/faker": "^10.6.0",
     "ajv": "^8.20.0",
     "cypress": "^16.3.0",
     "cypress-cucumber-preprocessor": "^4.3.1",
+    "cypress-mochawesome-reporter": "^5.0.0",
+    "cypress-on-fix": "^1.1.0",
     "install": "^0.13.0",
     "mochawesome": "^8.1.1",
+    "mochawesome-merge": "^5.1.1",
     "mochawesome-report-generator": "^6.3.2"
   }
 }

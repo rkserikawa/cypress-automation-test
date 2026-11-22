@@ -1,0 +1,13 @@
+{
+  "camiseta_casual": {
+    "search": "Sleeve",
+    "nome": "Casual 3/4 Sleeve Baseball T-Shirt", 
+    "preco": "$14.00",
+    "frete": "Free Shipping"
+  }, 
+  "produto_inexistente": {
+    "nome": "aaaaaaa", 
+    "preco": "",
+    "frete": ""
+  }
+}

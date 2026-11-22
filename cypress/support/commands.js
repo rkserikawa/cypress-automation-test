@@ -61,3 +61,11 @@ Cypress.Commands.add('apiLogin', (loginData) => {
         });
     });
 });
+
+Cypress.Commands.add('readTextFromElement', (element) => {
+    cy.get(element).then(($elementText)=>{
+        const text = $elementText.text();
+        return text;
+    });
+  
+});
