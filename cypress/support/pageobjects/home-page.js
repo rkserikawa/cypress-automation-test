@@ -7,6 +7,7 @@ const fixtureProduto = require("../../fixtures/ui/produto-ui.json");
 class HomePage {
   accessStorePage() {
     cy.visit(Cypress.config("baseUrl"));
+    cy.wait(120000);
   }
 
   accessLoginRegister() {
