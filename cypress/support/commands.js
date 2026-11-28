@@ -23,6 +23,8 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+import 'cypress-wait-until';
+
 Cypress.Commands.add('validateSchema', (responseBody, schema) => {
     const Ajv = require('ajv');
     const ajv = new Ajv({ allErrors: true, useDefaults: true, coerceTypes: true });
