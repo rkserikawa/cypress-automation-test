@@ -8,8 +8,9 @@
   "main": "index.js",
   "scripts": {
     "open": "npx cypress open",
-    "lint": "eslint cypress/**/*.js && npx prettier --check .",
-    "test": "npx cypress run -b chrome --headless"
+    "lint": "eslint cypress/**/*.js",
+    "prettier": "prettier --check .",
+    "test": "npx cypress run --headless"
   },
   "@badeball/cypress-cucumber-preprocessor": {
     "nonGlobalStepDefinitions": false,
