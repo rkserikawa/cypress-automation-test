@@ -1,58 +1,79 @@
 {
+  "type": "object",
+  "required": ["data"],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
     "type": "object",
-    "properties": {
-        "data": {
-            "items": {
-                "type": "object",
-                "properties": {
-                    "id": {
-                        "type": "number"
-                    },
-                    "name": {
-                        "type": "string"
-                    },
-                    "sku": {
-                        "type": "string"
-                    },
-                    "price": {
-                        "type": "number"
-                    },
-                    "currency": {
-                        "type": "string"
-                    },
-                    "stock": {
-                        "type": "number"
-                    },
-                    "rating": {
-                        "type": "number"
-                    },
-                    "status": {
-                        "type": "string"
-                    },
-                    "createdAt": {
-                        "type": "string"
-                    }
-                }
-            }        
-        },
-        "meta": {
-            "items": {
-                "type": "object",
-                "properties": {
-                    "requestId": {
-                        "type": "string"
-                    },
-                    "responseTimeMs": {
-                        "type": "number"
-                    },
-                    "timestamp":{
-                        "type": "string"
-                    },
-                    "apiVersion":{
-                        "type": "string"
-                    }
-                }
-            }
+      "items": {
+        "type": "object",
+        "required": ["id","name","sku","price","stock","rating","status","createdAt"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "number",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "sku": {
+            "type": "string",
+            "pattern": "SKU-[0-9]{5}"
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": ["USD", "EUR", "GBP"]
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 9999
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive","out_of_stock","discontinued"]
+          },
+          "createdAt": {
+            "type": "string"
+          }
         }
+      }
+    },
+    "meta": {
+    "type": "object",
+      "items": {
+        "type": "object",
+        "required": ["requestId","responseTimeMs","timestamp","apiVersion"],
+        "additionalProperties": false,
+        "properties": {
+          "requestId": {
+            "type": "string",
+            "pattern": "req_[a-z0-9]{16}"
+          },
+          "responseTimeMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "apiVersion": {
+            "type": "string"
+          }
+        }
+      }
     }
+  }
 }

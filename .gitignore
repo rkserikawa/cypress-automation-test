@@ -2,5 +2,7 @@
 cypress/screenshotsFolder
 cypress/videosFolder
 cypress/reports
-mochawesome-report
-node_modules
+mochawesome-report/
+node_modules/
+cypress.env.json
+.env

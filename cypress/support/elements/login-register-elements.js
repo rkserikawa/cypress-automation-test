@@ -1,39 +1,38 @@
 class LoginRegisterElements {
-    alertError() {
-        return cy.get('.alert-error');
-    }
-    
-    registerRadio() {
-        return cy.get('#accountFrm_accountregister');
-    }
+  alertError() {
+    return cy.get(".alert-error");
+  }
 
-    guestRadio() {
-        return cy.get('#accountFrm_accountguest');
-    }
+  registerRadio() {
+    return cy.get("#accountFrm_accountregister");
+  }
 
-    registerButton() {
-        return cy.get('button').contains('Continue');
-    }
+  guestRadio() {
+    return cy.get("#accountFrm_accountguest");
+  }
 
-    loginNameInput() {
-        return cy.get('#loginFrm_loginname');
-    }
+  registerButton() {
+    return cy.get("button").contains("Continue");
+  }
 
-    passwordInput() {
-        return cy.get('#loginFrm_password');
-    }
+  loginNameInput() {
+    return cy.get("#loginFrm_loginname");
+  }
 
-    loginButton() {
-        return cy.get('button').contains('Login');
-    }
+  passwordInput() {
+    return cy.get("#loginFrm_password");
+  }
 
-    forgotPasswordLink() {
-        return cy.contains('Forgot your password?');
-    }
+  loginButton() {
+    return cy.get("button").contains("Login");
+  }
 
-    forgotPasswordLogin() {
-        return cy.contains('Forgot your login?');
-    }
+  forgotPasswordLink() {
+    return cy.contains("Forgot your password?");
+  }
 
+  forgotPasswordLogin() {
+    return cy.contains("Forgot your login?");
+  }
 }
 export default LoginRegisterElements;

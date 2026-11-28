@@ -1,0 +1,13 @@
+{
+  "produto_teclado": {
+    "name": "HyperX Keyboard",
+    "price": 129.99,
+    "category": "Peripherals",
+    "stock": 15
+  },
+  "produto_ssd": {
+    "name": "Quantum SSD 1TB B",
+    "category": "Audio",
+    "price": 119.91
+  }
+}

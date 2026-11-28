@@ -1,12 +1,11 @@
 class MyAccountDashboardElements {
-    myAccountDashboardTitle(){
-        return cy.get('.maintext'); 
-    }
+  myAccountDashboardTitle() {
+    return cy.get(".maintext");
+  }
 
-    myAccountDashboardName(){
-        return cy.get('.subtext');
-        
-    }
+  myAccountDashboardName() {
+    return cy.get(".subtext");
+  }
 }
 
 export default MyAccountDashboardElements;

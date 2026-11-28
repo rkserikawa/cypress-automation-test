@@ -1,7 +1,7 @@
 Feature: Efetuar login na loja online
 
 Scenario: QAUI-07 - Gerar uma compra com um usuario logado
-    Given que o usuario efetue o login com o perfil "login_valido"
+    Given que o usuario efetue o login com sucesso "login_valido"
     When o usuario gera um pedido com o produto "camiseta_casual"
     Then o pedido sera gerado com sucesso
 
@@ -16,6 +16,6 @@ Scenario: QAUI-09 - Efetuar compra como visitante com um endereco de entrega dif
     Then o pedido sera gerado com sucesso
 
 Scenario: QAUI-10 - Efetuar compra sem concordar com a politica de retorno
-    Given que o usuario efetue o login com o perfil "login_valido"
+    Given que o usuario efetue o login com sucesso "login_valido"
     When o usuario tenta gerar um pedido com o produto "camiseta_casual" sem confirmar politica de retorno
     Then sera apresentado ao usuario a mensagem de obrigatoriedade de concordar com a politica de retorno

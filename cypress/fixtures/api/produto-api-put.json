@@ -1,0 +1,14 @@
+ {
+  "produto_teste_alteracao": {
+    "name": "Logitech G305",
+    "price": 79.99,
+    "category": "Peripherals",
+    "stock": 18
+  },
+  "produto_teste_alteracao_somente_campo_name": {
+    "name": "Logitech G305"
+  },
+  "produto_teste_alteracao_somente_campo_price": {
+    "price": 179.99
+  }
+}

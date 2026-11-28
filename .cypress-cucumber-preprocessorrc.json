@@ -1,4 +1,4 @@
 {
-  "nonGlobalStepDefinitions": false, 
-  "stepDefinitions":"cypress/support/step_definitions/*.{js,ts}"
+  "nonGlobalStepDefinitions": false,
+  "stepDefinitions": "cypress/support/step_definitions/*.{js,ts}"
 }

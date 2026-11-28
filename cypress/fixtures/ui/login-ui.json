@@ -1,17 +1,15 @@
 {
   "login_valido": {
-    "login": "qaportifoliotreino", 
-    "senha": "teste",
-    "nome": "Test" 
-  }, 
+    "nome": "Test"
+  },
   "login_invalido_email_incorreto": {
-    "login": "qademoioa", 
-    "senha": "teste",
-    "nome": ""  
+    "login": "qademoioa",
+    "senha": "senha_ui",
+    "nome": ""
   },
   "login_invalido_senha_incorreta": {
-    "login": "qaportifoliotreino", 
-    "senha": "Password1234",
-    "nome": "" 
+    "login": "qaportifoliotreinoaa",
+    "senha": "Password",
+    "nome": ""
   }
 }

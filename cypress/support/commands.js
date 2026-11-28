@@ -47,25 +47,45 @@ Cypress.Commands.add('validateSchema', (responseBody, schema) => {
     expect(valid).to.be.true;
 });
 
-const token = () => window.localStorage.getItem('token')
-Cypress.Commands.add('apiLogin', (loginData) => {
-    cy.request('POST', 'https://api.qaautomationlabs.com/v1/auth/login', loginData).then((login) => {
+//const token = () => window.localStorage.getItem('token')
+Cypress.Commands.add('apiLogin', (email, senha) => {
+  cy.env(["apiUrl", email, senha]).then(({apiUrl, email_api, senha_api}) => {
+    cy.request({
+      method: 'POST', 
+      url: `${apiUrl}/auth/login`, 
+      body: {
+        "email": email_api, 
+        "password": senha_api
+      }
+      }).then((login) => {
         const token = login.body.data.accessToken;
         cy.request({ 
-            method: 'GET', 
-            url: 'https://api.qaautomationlabs.com/v1/auth/me', 
-            headers: { Authorization: `Bearer ${token}` },
+          method: 'GET', 
+          url: 'https://api.qaautomationlabs.com/v1/auth/me', 
+          headers: { Authorization: `Bearer ${token}` },
         }).then((response) => {
-            expect(response.status).to.eq(200);
-            expect(response.body.data).to.exist;
+          expect(response.status).to.eq(200);
+          expect(response.body.data).to.exist;
         });
-    });
+      });
+  });
 });
 
 Cypress.Commands.add('readTextFromElement', (element) => {
-    cy.get(element).then(($elementText)=>{
-        const text = $elementText.text();
-        return text;
-    });
-  
+  cy.get(element).then(($elementText)=>{
+      const text = $elementText.text();
+      return text;
+  });  
+});
+
+Cypress.Commands.add('assertElementText', (element, textToCompare, message) => {
+  element.should(($el) => {
+    expect($el.text().replace('\u00A0','').trim(),message).to.eq(textToCompare);
+  });
+});
+
+Cypress.Commands.add('assertButtonState', (element, expectedState, message) => {
+  element.should(($el) => {
+    expect($el).to.have.class(expectedState, message);
+  });
 });

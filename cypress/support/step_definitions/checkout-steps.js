@@ -1,4 +1,4 @@
-import { Given, When, And, Then } from "@badeball/cypress-cucumber-preprocessor";
+import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
 
 import HomePage from "../pageobjects/home-page";
 import LoginRegisterPage from "../pageobjects/login-register-page";
@@ -20,26 +20,27 @@ const paymentInformationPage = new PaymentInformationPage();
 const guestCheckoutPage = new GuestCheckoutPage();
 const orderCompletePage = new OrderCompletePage();
 
-Given('que o usuario efetue o login com o perfil {string}',(perfil) =>{
-    homePage.accessStorePage();
-    homePage.accessLoginRegister();
-    loginRegisterPage.verifyLoginRegisterPage();
-    loginRegisterPage.login(perfil);
-    myAccountPage.verifyAccountName(perfil);
+Given("que o usuario efetue o login com sucesso {string}", (perfil) => {
+  homePage.accessStorePage();
+  homePage.accessLoginRegister();
+  loginRegisterPage.verifyLoginRegisterPage();
+  loginRegisterPage.validLogin();
+  myAccountPage.verifyAccountName(perfil);
 });
 
-
-When('o usuario gera um pedido com o produto {string}',(produto) => {
-    homePage.searchProduct(produto);
-    productPage.verifyProductPage(produto);
-    productPage.sendProductToCart();
-    cartPage.verifyCartPage(produto);
-    cartPage.sendProductToCheckout();
-    checkoutPage.verifyCheckoutPage(produto);
-    checkoutPage.createOrder();
+When("o usuario gera um pedido com o produto {string}", (produto) => {
+  homePage.searchProduct(produto);
+  productPage.verifyProductPage(produto);
+  productPage.sendProductToCart();
+  cartPage.verifyCartPage(produto);
+  cartPage.sendProductToCheckout();
+  checkoutPage.verifyCheckoutPage(produto);
+  checkoutPage.createOrder();
 });
 
-When('o usuario gera um pedido com o produto como visitante {string}',(produto) => {
+When(
+  "o usuario gera um pedido com o produto como visitante {string}",
+  (produto) => {
     homePage.searchProduct(produto);
     productPage.verifyProductGuestPage(produto);
     productPage.sendProductToCart();
@@ -50,9 +51,12 @@ When('o usuario gera um pedido com o produto como visitante {string}',(produto) 
     guestCheckoutPage.clickGuestCheckoutContinue();
     checkoutPage.verifyCheckoutPage(produto);
     checkoutPage.createOrder();
-});
+  },
+);
 
-When('o usuario gera um pedido com o produto como visitante com endereco de entrega diferente da cobranca {string}',(produto) =>{
+When(
+  "o usuario gera um pedido com o produto como visitante com endereco de entrega diferente da cobranca {string}",
+  (produto) => {
     homePage.searchProduct(produto);
     productPage.verifyProductGuestPage(produto);
     productPage.sendProductToCart();
@@ -64,10 +68,12 @@ When('o usuario gera um pedido com o produto como visitante com endereco de entr
     guestCheckoutPage.clickGuestCheckoutContinue();
     checkoutPage.verifyCheckoutPage(produto);
     checkoutPage.createOrder();
-});
+  },
+);
 
-
-When('o usuario tenta gerar um pedido com o produto {string} sem confirmar politica de retorno',(produto) => {
+When(
+  "o usuario tenta gerar um pedido com o produto {string} sem confirmar politica de retorno",
+  (produto) => {
     homePage.searchProduct(produto);
     productPage.verifyProductPage(produto);
     productPage.sendProductToCart();
@@ -76,13 +82,17 @@ When('o usuario tenta gerar um pedido com o produto {string} sem confirmar polit
     checkoutPage.clickEditPayment();
     paymentInformationPage.verifyPaymentPage();
     paymentInformationPage.clickContinueToCheckout();
-});
+  },
+);
 
-Then('sera apresentado ao usuario a mensagem de obrigatoriedade de concordar com a politica de retorno', () =>{
+Then(
+  "sera apresentado ao usuario a mensagem de obrigatoriedade de concordar com a politica de retorno",
+  () => {
     paymentInformationPage.verifyReturnPolicyAlert();
     orderCompletePage.verifyOrderError();
-});
+  },
+);
 
-Then('o pedido sera gerado com sucesso', () => {
-    orderCompletePage.verifyOrderComplete();
+Then("o pedido sera gerado com sucesso", () => {
+  orderCompletePage.verifyOrderComplete();
 });

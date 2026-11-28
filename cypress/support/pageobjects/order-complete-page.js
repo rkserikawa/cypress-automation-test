@@ -3,14 +3,16 @@ import OrderCompleteElements from "../elements/order-complete-elements";
 const orderCompleteElements = new OrderCompleteElements();
 
 class OrderCompletePage {
-    verifyOrderComplete() {
-        orderCompleteElements.orderProcessedText().should('exist');
-        orderCompleteElements.orderProcessedText().should('have.text',' Your Order Has Been Processed!');
-    }
+  verifyOrderComplete() {
+    cy.url().should('contain','checkout/success');
+    cy.assertElementText(orderCompleteElements.orderProcessedText(),
+    'Your Order Has Been Processed!',
+    'Será apresentada a mensagem de pedido gerado');
+  }
 
-    verifyOrderError() {
-        orderCompleteElements.orderProcessedText().should('not.have.text',' Your Order Has Been Processed!');
-    }
+  verifyOrderError() {
+    cy.url().should('not.contain','checkout/success');
+  }
 }
 
 export default OrderCompletePage;
