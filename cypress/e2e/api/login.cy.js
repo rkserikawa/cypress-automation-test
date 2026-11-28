@@ -1,5 +1,3 @@
-const loginFixture = require("../../fixtures/api/login-api.json");
-
 describe("Suite de Testes de API de Login /POST", () => {
   it("QALogin-01 - Efetuar login e verificar token de autorização", () => {
     cy.apiLogin('email_api','senha_api');
