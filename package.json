@@ -10,7 +10,7 @@
     "open": "npx cypress open",
     "lint": "eslint cypress/**/*.js",
     "prettier": "prettier --check .",
-    "test": "npx cypress run --headless"
+    "test": "npx cypress run --browser chrome --headless"
   },
   "@badeball/cypress-cucumber-preprocessor": {
     "nonGlobalStepDefinitions": false,
