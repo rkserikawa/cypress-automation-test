@@ -1,5 +1,6 @@
 import HomeElements from "../elements/home-elements";
 
+
 const homeElements = new HomeElements();
 const fixtureProduto = require("../../fixtures/ui/produto-ui.json");
 
@@ -8,7 +9,7 @@ class HomePage {
     cy.visit(Cypress.config("baseUrl"));
     cy.waitUntil(function() {
       return cy.get('#text').should('not.exist');
-    });
+    },'timeout: 30000');
   }
 
   accessLoginRegister() {
