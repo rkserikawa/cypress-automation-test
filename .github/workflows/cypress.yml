@@ -6,6 +6,8 @@ jobs:
     # Runs tests in parallel with matrix strategy https://on.cypress.io/parallelization
     # https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
     # Also see warning here https://github.com/cypress-io/github-action#parallel
+    container:
+      image: cypress/browsers:node-26.13.1-chrome-158.0.8127.88-1-ff-161.0-edge-158.0.4370.33-1
     strategy:
       fail-fast: false # https://github.com/cypress-io/github-action/issues/48
       matrix:
