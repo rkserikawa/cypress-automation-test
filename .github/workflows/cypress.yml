@@ -1,11 +1,6 @@
 name: Cypress Tests
 on: [push]
 jobs:
-  eslint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v1
-      - uses: stefanoeb/eslint-action@1.0.2
   cypress-run:
     runs-on: ubuntu-latest
     # Runs tests in parallel with matrix strategy https://on.cypress.io/parallelization
@@ -18,6 +13,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+      - name: ESlint
+        run: yarn
+      - name: Run ESLint
+        run: eslint . --ext .js,.jsx,.ts,.tsx
       - name: Cypress run
         # Uses the official Cypress GitHub action https://github.com/cypress-io/github-action
         uses: cypress-io/github-action@v7
