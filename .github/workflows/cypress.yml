@@ -17,6 +17,9 @@ jobs:
         run: npm install
       - name: Run ESLint
         run: npm run lint
+      - name: Escrever arquivo .env
+        run: |
+          echo '${{ secrets.CYPRESS_ENV_CI }}' > .env
       - name: Cypress run
         # Uses the official Cypress GitHub action https://github.com/cypress-io/github-action
         uses: cypress-io/github-action@v7
@@ -26,10 +29,6 @@ jobs:
         env:
           CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          email_api: ${{ secrets.TEST_EMAIL_API_VALIDO }}
-          senha_api: ${{ secrets.TEST_SENHA_API_VALIDA }}
-          login_ui: ${{ secrets.LOGIN_UI }}
-          senha_ui: ${{ secrets.SENHA_UI }}
       - name: Upload Report
         uses: actions/upload-artifact@v7
         with:
