@@ -16,7 +16,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
       - name: ESlint Install
-        run: npm install
+        run: npm install eslint
       - name: Run ESLint
         run: npm run lint
       - name: Escrever arquivo .env
