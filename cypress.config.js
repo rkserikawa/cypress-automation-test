@@ -31,7 +31,6 @@ module.exports = defineConfig({
       return config;
     },
     baseUrl: "https://automationteststore.com",
-    testIsolation: true
   },
   reporter: "cypress-mochawesome-reporter",
   reporterOptions: {

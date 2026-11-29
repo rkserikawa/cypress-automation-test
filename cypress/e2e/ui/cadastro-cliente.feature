@@ -3,7 +3,7 @@ Feature: Efetuar testes de cadastro de clientes
 Background: Login
     Given que o usuario acesse a loja optando por efetuar o cadastro
 
-Scenario: QAUI-04 - Efetuar login
+Scenario: QAUI-04 - Cadastrar novo usuario
     When o usuario preenche somente os campos obrigatorios confirmando o registro
     Then o usuario tera seu cadastro completo com uma mensagem de sucesso
 

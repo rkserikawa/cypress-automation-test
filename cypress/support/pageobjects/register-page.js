@@ -56,16 +56,16 @@ class RegisterPage {
 
   verifyErrorMessage(errorMessage) {
     registerElements.errorMessageText().should("exist");
-    registerElements
-      .errorMessageText()
-      .should("have.text", errorMessageFixture[errorMessage].message);
+    cy.assertElementText(registerElements.errorMessageText(),
+      errorMessageFixture[errorMessage].message,
+      'Mensagem de erro deveria ser apresentada');
   }
 
   verifySucessMessage() {
     registerElements.sucessMessageText().should("exist");
-    registerElements
-      .sucessMessageText()
-      .contains("Your Account Has Been Created!");
+      cy.assertElementText(registerElements.sucessMessageText(),
+        'Your Account Has Been Created!',
+        'Conta deveria ter sido criada com sucesso');
   }
 }
 
