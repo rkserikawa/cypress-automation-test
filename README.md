@@ -41,7 +41,7 @@ Faker foi utilizado para geração de novos usuários, validações para que nen
 
 
 ## Arquitetura de Pastas
-´´´
+```
 ├───.github
 │   └───workflows                       -- Pasta aonde os workflows de Integração Contínua são armazenados para execução no GitHub Actions
 ├───cypress                             -- Pasta de instalação do Cypress
@@ -61,6 +61,7 @@ Faker foi utilizado para geração de novos usuários, validações para que nen
 │       ├───elements                    -- Pasta que contém elementos das páginas que estão sendo testadas
 │       ├───pageobjects                 -- Pasta que contém os page objects
 │       └───step_definitions            -- Pasta que contém os passos para execução no modelo cucumber
+```
 
 ## Dependencias e versões
 
