@@ -15,7 +15,6 @@ describe("Suite de Testes de API de Login /POST", () => {
         }
       }).then((response) => {
         expect(response.status).to.eq(401);
-        //Existe um problema na API de testes que informa informações sensíveis na resposta de erro
       });
     });
   });
@@ -32,7 +31,6 @@ describe("Suite de Testes de API de Login /POST", () => {
         },
       }).then((response) => {
         expect(response.status).to.eq(401);
-        //Existe um problema na API de testes que informa informações sensíveis na resposta de erro
       });
     });
   });
