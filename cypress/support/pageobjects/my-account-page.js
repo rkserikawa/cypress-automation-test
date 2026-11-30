@@ -12,7 +12,7 @@ class MyAccountPage {
   verifyAccountName(perfil) {
     cy.assertElementText(myAccountDashboardElements.myAccountDashboardName(),
       loginFixture[perfil].nome,
-      'O nome do usuário logado deveria ser apresentado na descrição do "My Dashboard"');
+      'Login será efetuado e o nome do usuário logado deverá ser apresentado na descrição do "My Dashboard"');
   }
 }
 

@@ -7,6 +7,10 @@ require('dotenv').config();
 
 module.exports = defineConfig({
   projectId: "5ohi8g",
+  retries: {
+    runMode: 4,
+    openMode: 0
+  },
   env: {
     apiUrl: 'https://api.qaautomationlabs.com/v1',
     email_api: process.env.TEST_EMAIL_VALIDO,

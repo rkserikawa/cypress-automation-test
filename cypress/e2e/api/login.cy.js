@@ -4,14 +4,14 @@ describe("Suite de Testes de API de Login /POST", () => {
   });
 
   it("QALogin-02 - Efetuar login com email incorreto", () => {
-    cy.env(["apiUrl","senha"]).then((env) => {
+    cy.env(["apiUrl","senha_api"]).then((env) => {
       cy.request({
         method: "POST",
         url: `${env.apiUrl}/auth/login`,
         failOnStatusCode: false,
         body: {
             "email": "teste@teste.io",
-            "password": `${env.senha}`
+            "password": `${env.senha_api}`
         }
       }).then((response) => {
         expect(response.status).to.eq(401);
